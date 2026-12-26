@@ -1,27 +1,36 @@
-# Bouriko
+# The Lab of Tory (formerly Bouriko)
 
-*A prehistoric mind trying to understand the modern world.*
+**Status, 2026-12-26: this video builder is parked.** It is an old project. Current Lab of Tory videos are not
+made with the code in this repo, and nothing here runs on a schedule or posts a video by itself.
 
-Fully automated faceless shorts channel (TikTok + YouTube Shorts). Bouriko, an original cartoon caveman who
-woke up in 2026, has wrong theories about everyday tech. His talking **Rock Phone** corrects him with the real,
-fact-checked explanation, drawn as a hand-sketched diagram that draws itself.
+This repo was called `bouriko-shorts`, so many files and workflows still use the name Bouriko.
 
-- Spec and rules: [CLAUDE.md](CLAUDE.md)
-- First build task: [FIRST_TASK.md](FIRST_TASK.md)
-- Secrets and setup: [SETUP.md](SETUP.md)
-- Notes for ChatGPT (reviewer): [CHATGPT.md](CHATGPT.md)
-- Character image prompts: [CHARACTER_PROMPTS.md](CHARACTER_PROMPTS.md)
+## What the builder does
 
-Status: standalone (starts from a snapshot copy of horror-shorts, never imports from it). Waiting on the owner's
-go before the pipeline build starts. $0 budget, free tiers only.
+It makes narrated Shorts, mostly about everyday tech: one Kokoro narrator, free photos and videos, timed captions, sound
+effects, and a Remotion renderer. No character appears on screen.
 
+The first idea, a cartoon caveman named Bouriko corrected by a talking Rock Phone, was dropped.
 
-## Current video format
+## Where it stopped
 
-Bouriko is channel branding; the Shorts are narrator-led. The production path uses free/permissioned real media, centered captions, real stock SFX, and a Remotion/React renderer. The old mascot/Rock Phone presenter format is no longer the default.
+- **Last full video that passed:** [October 25, 2026](https://github.com/Venloud/thelaboftory/actions/runs/40246793731), 79 seconds.
+- **Last build:** [October 26, 2026](https://github.com/Venloud/thelaboftory/actions/runs/40254036122). It failed while rendering because one downloaded clip could not be played.
+- **Known problems:** [fix checklist](docs/BOURIKO_FIX_CHECKLIST_2026-10-25.md). No box is ticked, although some of the fixes were made.
 
-## Test
+## If you pick it up again
 
-Open GitHub Actions -> Bouriko Build -> Run workflow -> enable the traffic-light test. Download the **bouriko-remotion-test** artifact and review the MP4 before expanding the renderer.
+Start with the clip that could not be played. To test, open GitHub Actions, choose **Bouriko Build**, then
+**Run workflow**. `media_only` checks the clips and `full_video` makes a video. Download the
+`bouriko-remotion-test` artifact and watch it.
 
-See CLAUDE_BOURIKO_NEXT_PASS.md for the current implementation handoff.
+- [What each workflow does](.github/workflows/README.md)
+- [Settings](config.json)
+- [Secrets and setup](SETUP.md)
+
+## Old notes
+
+Their video format, voice and project status are out of date, and they disagree with each other in places. The rules about
+facts, secrets and publishing still apply:
+[CLAUDE.md](CLAUDE.md), [CHATGPT.md](CHATGPT.md), [FIRST_TASK.md](FIRST_TASK.md), [NEW_CHAT.md](NEW_CHAT.md),
+[CHARACTER_PROMPTS.md](CHARACTER_PROMPTS.md), [CLAUDE_BOURIKO_NEXT_PASS.md](CLAUDE_BOURIKO_NEXT_PASS.md).
